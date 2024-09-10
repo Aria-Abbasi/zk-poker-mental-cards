@@ -1,0 +1,31 @@
+services:
+  signaling:
+    image: python:3.12.7-slim
+    working_dir: /app
+    command:
+      - sh
+      - -c
+      - >-
+        pip install --no-cache-dir "fastapi>=0.110,<1.0" "uvicorn[standard]>=0.29,<1.0"
+        "websockets>=12.0,<14.0" "pydantic>=2.6,<3.0" &&
+        uvicorn signaling.server:app --host 0.0.0.0 --port 8765
+    environment:
+      ZK_POKER_HOST: 0.0.0.0
+      ZK_POKER_PORT: "8765"
+      ZK_POKER_LOG_LEVEL: INFO
+      ZK_POKER_MAX_MESSAGE_BYTES: "65536"
+    ports:
+      - "8765:8765"
+    volumes:
+      - ./:/app:ro
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import json,urllib.request; assert json.load(urllib.request.urlopen('http://127.0.0.1:8765/healthz'))['status']=='ok'"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped

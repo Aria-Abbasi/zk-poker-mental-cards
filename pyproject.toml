@@ -1,0 +1,42 @@
+[project]
+name = "zk-poker-signaling"
+version = "1.0.0"
+description = "Opaque WebSocket relay for SDP/ICE exchange between two mental-poker peers."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "Aria Abbasi", email = "89128045+Aria-Abbasi@users.noreply.github.com" }]
+dependencies = [
+  "fastapi>=0.110,<1.0",
+  "uvicorn[standard]>=0.29,<1.0",
+  "websockets>=12.0,<14.0",
+  "pydantic>=2.6,<3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0,<9.0",
+  "pytest-asyncio>=0.23,<1.0",
+  "httpx>=0.27,<1.0",
+  "ruff>=0.6,<1.0",
+]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["signaling"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["E501"]
+
+# Relay tests nest websocket context managers on purpose: the inner peer must be
+# fully connected before the outer peer's lifecycle assertions run.
+[tool.ruff.lint.per-file-ignores]
+"tests_python/*.py" = ["SIM117"]

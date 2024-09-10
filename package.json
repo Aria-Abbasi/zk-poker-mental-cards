@@ -1,0 +1,19 @@
+{
+  "name": "zk-poker-mental-cards",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Heads-up Texas Hold'em on a commutative SRA mental-poker deck with a full cryptographic audit trail.",
+  "type": "module",
+  "scripts": {
+    "dev": "npm --prefix web run dev",
+    "build": "npm --prefix web run build",
+    "test": "npm --prefix web run test",
+    "typecheck": "npm --prefix web run typecheck",
+    "lint": "npm --prefix web run typecheck",
+    "test:python": "python -m pytest -q",
+    "signaling": "uvicorn signaling.server:app --host 0.0.0.0 --port 8765"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

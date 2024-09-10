@@ -1,0 +1,26 @@
+{
+  "name": "zk-poker-mental-cards-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Browser table for the SRA mental-poker protocol with a per-card audit drawer.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run --config ../vitest.config.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.8",
+    "vitest": "^2.1.9"
+  }
+}
